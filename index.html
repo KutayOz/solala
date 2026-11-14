@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lotlo</title>
+<meta name="description" content="Lotlo, bilgisayarda çalan müziğin ritmine göre masaüstünde dans eden küçük bir arkadaştır.">
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #fff7ec;
+    --card: #ffffff;
+    --ink: #1c2233;
+    --muted: #5b6275;
+    --navy: #13294b;
+    --pink: #f3b6c8;
+    --rose: #8e3a55;
+    --line: #ecdcca;
+    --button-ink: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0f1a2e;
+      --card: #16233c;
+      --ink: #f4ecf0;
+      --muted: #b4bccd;
+      --navy: #f3b6c8;
+      --pink: #6d2f46;
+      --rose: #f3b6c8;
+      --line: #263655;
+      --button-ink: #13294b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 17px/1.6 "Atkinson Hyperlegible", system-ui, sans-serif;
+  }
+  a { color: var(--rose); }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+  header .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 20px; padding-bottom: 20px; gap: 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+  .brand img { width: 40px; height: 40px; image-rendering: pixelated; }
+  .brand span, h1, h2 { font-family: "Pixelify Sans", system-ui, sans-serif; }
+  .brand span { font-size: 26px; font-weight: 700; }
+  nav { display: flex; gap: 18px; flex-wrap: wrap; }
+  nav a { color: var(--ink); text-decoration: none; font-weight: 700; }
+  nav a:hover { color: var(--rose); }
+
+  .hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 32px; align-items: center; padding: 32px 0 48px; }
+  h1 { font-size: clamp(34px, 6vw, 54px); line-height: 1.1; margin: 0 0 16px; color: var(--navy); }
+  .lead { font-size: 19px; color: var(--muted); margin: 0 0 28px; max-width: 34em; }
+  .download {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--navy); color: var(--button-ink); text-decoration: none;
+    font-weight: 700; padding: 14px 22px; border-radius: 10px;
+  }
+  .download:hover { filter: brightness(1.12); }
+  .download:focus-visible, nav a:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; }
+  .meta { margin-top: 12px; font-size: 14px; color: var(--muted); }
+  .badge {
+    display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .02em;
+    background: var(--pink); color: var(--ink); padding: 2px 10px; border-radius: 99px; margin-bottom: 14px;
+  }
+  .stage { display: flex; justify-content: center; }
+  .stage img { width: min(320px, 70vw); image-rendering: pixelated; }
+
+  section { padding: 40px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 28px; color: var(--navy); margin: 0 0 20px; }
+  .looks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .look { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; text-align: center; }
+  .look img { width: 100%; max-width: 144px; image-rendering: pixelated; }
+  .look p { margin: 6px 0 0; font-size: 15px; color: var(--muted); }
+  .points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .points h3 { margin: 0 0 6px; font-size: 18px; }
+  .points p { margin: 0; color: var(--muted); }
+  ol { padding-left: 22px; margin: 0; }
+  ol li { margin-bottom: 8px; }
+  .note { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-top: 18px; color: var(--muted); }
+  footer { border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 14px; color: var(--muted); }
+
+  @media (max-width: 720px) {
+    .hero { grid-template-columns: 1fr; padding-top: 8px; }
+    .stage { order: -1; }
+    .looks { grid-template-columns: repeat(2, 1fr); }
+    .points { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .stage img { animation: bob 1s steps(2) infinite; }
+    @keyframes bob { 50% { transform: translateY(-6px); } }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="img/rest.png" alt=""><span>Lotlo</span></a>
+    <nav aria-label="Sayfa bölümleri">
+      <a href="#indir">İndir</a>
+      <a href="#kurulum">Kurulum</a>
+      <a href="#gizlilik">Gizlilik</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <span class="badge">Ön sürüm 0.1.0</span>
+      <h1>Müzik çalınca dans eden masaüstü arkadaşı</h1>
+      <p class="lead">Lotlo, ekranın bir köşesinde durur. Bilgisayarda müzik çaldığında ritmi yakalar ve vuruşlara göre dans eder. Müzik durunca dinlenmeye geçer.</p>
+      <a class="download" id="indir" href="https://github.com/KutayOz/lotlo/releases/download/v0.1.0/Lotlo-Setup.exe">Windows için indir</a>
+      <p class="meta">Windows 10 ve Windows 11 · 64 bit · Yönetici izni gerekmez</p>
+    </div>
+    <div class="stage"><img src="img/tongue.png" alt="Dil çıkararak dans eden pembe, piksel çizimli Lotlo"></div>
+  </div>
+
+  <section aria-labelledby="gorunumler">
+    <h2 id="gorunumler">Şarkıdan şarkıya değişen görünümler</h2>
+    <div class="looks">
+      <div class="look"><img src="img/rest.png" alt="Beklerken Lotlo"><p>Beklerken</p></div>
+      <div class="look"><img src="img/trap.png" alt="Şapka ve zincirle Lotlo"><p>Şapka ve zincir</p></div>
+      <div class="look"><img src="img/club_phone.png" alt="Elinde telefonla Lotlo"><p>Telefon ve ışıklar</p></div>
+      <div class="look"><img src="img/rock_guitar.png" alt="Gitar çalan Lotlo"><p>Gitar</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ozellikler">
+    <h2 id="ozellikler">Öne çıkanlar</h2>
+    <div class="points">
+      <div><h3>Ritme göre dans</h3><p>Dans adımları çalan müziğin temposuna ve vuruşlarına göre belirlenir.</p></div>
+      <div><h3>Çalışmayı engellemez</h3><p>Lotlo her pencerenin üstünde durur. Boş alanlara yapılan tıklamalar alttaki pencereye geçer.</p></div>
+      <div><h3>Ayarlanabilir</h3><p>Sağ tık menüsünden boyut ve görüntü zamanlaması değiştirilebilir. Lotlo sürüklenerek taşınabilir.</p></div>
+    </div>
+  </section>
+
+  <section id="kurulum" aria-labelledby="kurulum-baslik">
+    <h2 id="kurulum-baslik">Kurulum</h2>
+    <ol>
+      <li><strong>Lotlo-Setup.exe</strong> dosyası indirilir ve çalıştırılır.</li>
+      <li>Ses kullanımı ile ilgili bilgilendirme okunur ve onaylanır.</li>
+      <li>Kurulum tamamlandığında Lotlo başlatılır. Sonraki açılışlar Başlat menüsünden yapılabilir.</li>
+    </ol>
+    <div class="note">Windows bir uyarı ekranı gösterirse <strong>Ek bilgi</strong> ve ardından <strong>Yine de çalıştır</strong> seçilerek kuruluma devam edilebilir. Lotlo, Ayarlar &gt; Uygulamalar bölümünden kaldırılabilir.</div>
+  </section>
+
+  <section id="gizlilik" aria-labelledby="gizlilik-baslik">
+    <h2 id="gizlilik-baslik">Gizlilik</h2>
+    <p>Ritmin algılanması için bilgisayarda çalan ses yalnızca bu cihazda ve anlık olarak dinlenir. Ses kaydedilmez, saklanmaz ve cihaz dışına gönderilmez. İnternet bağlantısı kullanılmaz. Kişisel veri toplanmaz.</p>
+    <p>Boyut, konum ve zamanlama tercihleri yalnızca bu bilgisayarda saklanır.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Navy Blue Software Solutions</div>
+</footer>
+</body>
+</html>
